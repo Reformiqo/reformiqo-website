@@ -2,8 +2,9 @@
   "schemaVersion": 2,
   "dockerfileLines": [
     "FROM nginx:alpine",
+    "COPY nginx.conf /etc/nginx/conf.d/default.conf",
     "WORKDIR /usr/share/nginx/html",
     "COPY . .",
-    "RUN rm -f captain-definition README.md .gitignore"
+    "RUN rm -f captain-definition README.md .gitignore nginx.conf"
   ]
 }
